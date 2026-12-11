@@ -4,8 +4,8 @@
 
 QUIC                                                       F. Bruynooghe
 Internet-Draft                                                   n0 Inc.
-Intended status: Informational                               7 July 2026
-Expires: 8 January 2027
+Intended status: Informational                          11 December 2026
+Expires: 14 June 2027
 
 
                          n0 QUIC NAT Traversal
@@ -22,11 +22,9 @@ About This Document
 
    This note is to be removed before publishing as an RFC.
 
-   The latest revision of this draft can be found at https://n0-
-   computer.github.io/n0-quic-nat-traversal/draft-bruynooghe-n0-quic-
-   nat-traversal.html.  Status information for this document may be
-   found at https://datatracker.ietf.org/doc/draft-bruynooghe-n0-quic-
-   nat-traversal/.
+   Status information for this document may be found at
+   https://datatracker.ietf.org/doc/draft-bruynooghe-n0-quic-nat-
+   traversal/.
 
    Source for this draft and an issue tracker can be found at
    https://github.com/n0-computer/n0-quic-nat-traversal.
@@ -46,7 +44,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 8 January 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -352,16 +350,44 @@ Table of Contents
 
 6.  IANA Considerations
 
-   TODO codepoints need registering
+   This document uses several codepoints in the QUIC registries
+   (https://www.iana.org/assignments/quic) managed by IANA.  They are
+   provisional registrations in accordance with Section 22.1.1 of
+   [QUIC-TRANSPORT].
+
+   The following entry for the "QUIC Transport Parameters" registry,
+   defined in Section 3.3.
+
+    +==============+====================================+=============+
+    |Value         | Parameter Name                     |Specification|
+    +==============+====================================+=============+
+    |0x3d7f91120401| max_remote_nat_traversal_addresses |Section 3.3  |
+    +--------------+------------------------------------+-------------+
+
+                                  Table 1
+
+   The following entries for the "QUIC Frame Types" registry.
+
+          +===================+=================+===============+
+          | Value             | Frame Type Name | Specification |
+          +===================+=================+===============+
+          | 0x3d7f90-0x3d7f91 | ADD_ADDRESS     | Section 4.1   |
+          +-------------------+-----------------+---------------+
+          | 0x3d7f94          | REMOVE_ADDRESS  | Section 4.2   |
+          +-------------------+-----------------+---------------+
+          | 0x3d7f92-0x3d7f93 | REACH_OUT       | Section 4.3   |
+          +-------------------+-----------------+---------------+
+
+                                  Table 2
 
 7.  Normative References
 
    [QUIC-ADDR-DISCOVERY]
               Seemann, M. and C. Huitema, "QUIC Address Discovery", Work
               in Progress, Internet-Draft, draft-ietf-quic-address-
-              discovery-00, 3 March 2025,
+              discovery-01, 15 August 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-quic-
-              address-discovery-00>.
+              address-discovery-01>.
 
    [QUIC-MULTIPATH]
               Liu, Y., Ma, Y., De Coninck, Q., Bonaventure, O., Huitema,
@@ -389,9 +415,9 @@ Table of Contents
    [SEEMANN-QNT]
               Seemann, M. and E. Kinnear, "Using QUIC to traverse NATs",
               Work in Progress, Internet-Draft, draft-seemann-quic-nat-
-              traversal-02, 3 March 2024,
+              traversal-04, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-seemann-quic-
-              nat-traversal-02>.
+              nat-traversal-04>.
 
 Acknowledgments
 
