@@ -208,7 +208,7 @@ since only the address is validated as part of the NAT traversal.
 
 Receipt of any frame while the extension is not negotiated results in closing the connection with a PROTOCOL_VIOLATION transport error.
 
-## ADD_ADDRESS
+## ADD_ADDRESS {#frame-add-address}
 
 As per {{SEEMANN-QNT}}, but with different codepoints:
 
@@ -251,7 +251,7 @@ receipt of an ADD_ADDRESS frame as a connection error of type
 PROTOCOL_VIOLATION.
 
 
-## REMOVE_ADDRESS
+## REMOVE_ADDRESS {#frame-remove-address}
 
 As per {{SEEMANN-QNT}}, but with different codepoints:
 
@@ -276,7 +276,7 @@ This frame is only sent from the server to the client. Servers MUST treat
 receipt of an REMOVE_ADDRESS frame as a connection error of type
 PROTOCOL_VIOLATION.
 
-## REACH_OUT
+## REACH_OUT {#frame-reach-out}
 
 ~~~
 REACH_OUT Frame {
@@ -325,10 +325,10 @@ TODO Security
 
 # IANA Considerations
 
-This document uses several codepoints in IANA [QUIC
-registries](https://www.iana.org/assignments/quic), they are
-provisional registrations in accordance with {{Section 22.1.1 of
-QUIC-TRANSPORT}}.
+This document uses several codepoints in the [QUIC
+registries](https://www.iana.org/assignments/quic) managed by
+IANA. They are provisional registrations in accordance with {{Section
+22.1.1 of QUIC-TRANSPORT}}.
 
 The following entry for the "QUIC Transport Parameters" registry,
 defined in {{negotiation}}.
@@ -340,10 +340,10 @@ Value          | Parameter Name                     | Specification
 The following entries for the "QUIC Frame Types" registry.
 
 Value             | Frame Type Name | Specification
-------------------|-----------------|-----------------
-0x3d7f90-0x3d7f91 | ADD_ADDRESS     | xxx
-0x3d7f94          | REMOVE_ADDRESS  | xxx
-0x3d7f92-0x3d7f93 | REACH_OUT       | xxx
+------------------|-----------------|-------------------------
+0x3d7f90-0x3d7f91 | ADD_ADDRESS     | {{frame-add-address}}
+0x3d7f94          | REMOVE_ADDRESS  | {{frame-remove-address}}
+0x3d7f92-0x3d7f93 | REACH_OUT       | {{frame-reach-out}}
 
 
 --- back
