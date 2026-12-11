@@ -325,7 +325,25 @@ TODO Security
 
 # IANA Considerations
 
-TODO codepoints need registering
+This document uses several codepoints in IANA [QUIC
+registries](https://www.iana.org/assignments/quic), they are
+provisional registrations in accordance with {{Section 22.1.1 of
+QUIC-TRANSPORT}}.
+
+The following entry for the "QUIC Transport Parameters" registry,
+defined in {{negotiation}}.
+
+Value          | Parameter Name                     | Specification
+---------------|------------------------------------|-----------------
+0x3d7f91120401 | max_remote_nat_traversal_addresses | {{negotiation}}
+
+The following entries for the "QUIC Frame Types" registry.
+
+Value             | Frame Type Name | Specification
+------------------|-----------------|-----------------
+0x3d7f90-0x3d7f91 | ADD_ADDRESS     | xxx
+0x3d7f94          | REMOVE_ADDRESS  | xxx
+0x3d7f92-0x3d7f93 | REACH_OUT       | xxx
 
 
 --- back
