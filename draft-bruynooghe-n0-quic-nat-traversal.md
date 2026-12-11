@@ -29,15 +29,16 @@ number:
 date:
 consensus: true
 v: 3
-area: "Transport"
+area: "Web and Internet Transport"
 workgroup: "QUIC"
 keyword:
  - QUIC
  - NAT Traversal
  - hole punching
 venue:
+  group: "QUIC"
+  type: "Working Group"
   github: "n0-computer/n0-quic-nat-traversal"
-  latest: "https://n0-computer.github.io/n0-quic-nat-traversal/draft-bruynooghe-n0-quic-nat-traversal.html"
 
 author:
  -
@@ -46,7 +47,7 @@ author:
     email: flub@n0.computer
 
 normative:
-   QUIC-TRANSPORT: rfc9000
+   QUIC-TRANSPORT: RFC9000
    QUIC-MULTIPATH: I-D.ietf-quic-multipath
    SEEMANN-QNT: I-D.draft-seemann-quic-nat-traversal
    QUIC-ADDR-DISCOVERY: I-D.draft-ietf-quic-address-discovery
