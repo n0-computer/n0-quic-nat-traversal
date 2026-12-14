@@ -4,8 +4,8 @@
 
 QUIC                                                       F. Bruynooghe
 Internet-Draft                                                   n0 Inc.
-Intended status: Informational                          11 December 2026
-Expires: 14 June 2027
+Intended status: Informational                          14 December 2026
+Expires: 17 June 2027
 
 
                          n0 QUIC NAT Traversal
@@ -44,7 +44,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -139,8 +139,8 @@ Table of Contents
 3.3.  Negotiating Extension use
 
    Endpoints advertise their support of the extension by sending the
-   max_remote_nat_traversal_addresses (0x3d7f91120401) set to a non-zero
-   variable-length integer.
+   max_remote_nat_traversal_addresses (TBD, requested 0x3d7f91120401)
+   set to a non-zero variable-length integer.
 
    The value advertised by the server is not used by the client.  It is
    only used by the server itself to limit the number of address
@@ -264,7 +264,7 @@ Table of Contents
    As per [SEEMANN-QNT], but with different codepoints:
 
    ADD_ADDRESS Frame {
-       Type (i) = 0x3d7f90..0x3d7f91,
+       Type (i) = TBD (requested 0x3d7f90..0x3d7f91),
        Sequence Number (i),
        [ IPv4 (32) ],
        [ IPv6 (128) ],
@@ -296,7 +296,7 @@ Table of Contents
    As per [SEEMANN-QNT], but with different codepoints:
 
    REMOVE_ADDRESS Frame {
-       Type (i) = 0x3d7f94,
+       Type (i) = TBD (requested 0x3d7f94),
        Sequence Number (i),
    }
 
@@ -315,7 +315,7 @@ Table of Contents
 4.3.  REACH_OUT
 
    REACH_OUT Frame {
-       Type (i) = 0x3d7f92..0x3d7f93,
+       Type (i) = TBD (requested 0x3d7f92..0x3d7f93),
        round (i),
        [ IPv4 (32) ],
        [ IPv6 (128) ],
@@ -358,27 +358,31 @@ Table of Contents
    The following entry for the "QUIC Transport Parameters" registry,
    defined in Section 3.3.
 
-    +==============+====================================+=============+
-    |Value         | Parameter Name                     |Specification|
-    +==============+====================================+=============+
-    |0x3d7f91120401| max_remote_nat_traversal_addresses |Section 3.3  |
-    +--------------+------------------------------------+-------------+
+   +===============+====================================+=============+
+   |Value          | Parameter Name                     |Specification|
+   +===============+====================================+=============+
+   |TBD (requested | max_remote_nat_traversal_addresses |Section 3.3  |
+   |0x3d7f91120401)|                                    |             |
+   +---------------+------------------------------------+-------------+
 
-                                  Table 1
+                                 Table 1
 
    The following entries for the "QUIC Frame Types" registry.
 
-          +===================+=================+===============+
-          | Value             | Frame Type Name | Specification |
-          +===================+=================+===============+
-          | 0x3d7f90-0x3d7f91 | ADD_ADDRESS     | Section 4.1   |
-          +-------------------+-----------------+---------------+
-          | 0x3d7f94          | REMOVE_ADDRESS  | Section 4.2   |
-          +-------------------+-----------------+---------------+
-          | 0x3d7f92-0x3d7f93 | REACH_OUT       | Section 4.3   |
-          +-------------------+-----------------+---------------+
+         +====================+=================+===============+
+         | Value              | Frame Type Name | Specification |
+         +====================+=================+===============+
+         | TBD (requested     | ADD_ADDRESS     | Section 4.1   |
+         | 0x3d7f90-0x3d7f91) |                 |               |
+         +--------------------+-----------------+---------------+
+         | TBD (requested     | REMOVE_ADDRESS  | Section 4.2   |
+         | 0x3d7f94)          |                 |               |
+         +--------------------+-----------------+---------------+
+         | TBD (requested     | REACH_OUT       | Section 4.3   |
+         | 0x3d7f92-0x3d7f93) |                 |               |
+         +--------------------+-----------------+---------------+
 
-                                  Table 2
+                                 Table 2
 
 7.  Normative References
 
