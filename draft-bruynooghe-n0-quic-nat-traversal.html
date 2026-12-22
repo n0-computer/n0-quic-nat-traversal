@@ -1271,7 +1271,7 @@ which has full control over which ones it decides to use for NAT traversal by pa
         <h3 id="name-negotiating-extension-use">
 <a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-negotiating-extension-use" class="section-name selfRef">Negotiating Extension use</a>
         </h3>
-<p id="section-3.3-1">Endpoints advertise their support of the extension by sending the max_remote_nat_traversal_addresses 0x3d7f91120401 set to a non-zero variable-length integer.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3-1">Endpoints advertise their support of the extension by sending the max_remote_nat_traversal_addresses (0x3d7f91120401) set to a non-zero variable-length integer.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <p id="section-3.3-2">The value advertised by the server is not used by the client.
 It is only used by the server itself to limit the number of address candidates the application is allowed to use.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
 <p id="section-3.3-3">The value sent by the client limits the number of address candidates the server can advertise to the client at any given time.<a href="#section-3.3-3" class="pilcrow">¶</a></p>

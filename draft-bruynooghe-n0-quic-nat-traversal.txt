@@ -139,7 +139,7 @@ Table of Contents
 3.3.  Negotiating Extension use
 
    Endpoints advertise their support of the extension by sending the
-   max_remote_nat_traversal_addresses 0x3d7f91120401 set to a non-zero
+   max_remote_nat_traversal_addresses (0x3d7f91120401) set to a non-zero
    variable-length integer.
 
    The value advertised by the server is not used by the client.  It is
