@@ -90,7 +90,7 @@ which has full control over which ones it decides to use for NAT traversal by pa
 
 ## Negotiating Extension use {#negotiation}
 
-Endpoints advertise their support of the extension by sending the max_remote_nat_traversal_addresses 0x3d7f91120401 set to a non-zero variable-length integer.
+Endpoints advertise their support of the extension by sending the max_remote_nat_traversal_addresses (0x3d7f91120401) set to a non-zero variable-length integer.
 
 The value advertised by the server is not used by the client.
 It is only used by the server itself to limit the number of address candidates the application is allowed to use.
