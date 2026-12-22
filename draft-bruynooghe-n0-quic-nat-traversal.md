@@ -90,7 +90,7 @@ which has full control over which ones it decides to use for NAT traversal by pa
 
 ## Negotiating Extension use {#negotiation}
 
-Endpoints advertise their support of the extension by sending the max_remote_nat_traversal_addresses (TBD, requested 0x3d7f91120401) set to a non-zero variable-length integer.
+Endpoints advertise their support of the extension by sending the max_remote_nat_traversal_addresses 0x3d7f91120401 set to a non-zero variable-length integer.
 
 The value advertised by the server is not used by the client.
 It is only used by the server itself to limit the number of address candidates the application is allowed to use.
@@ -194,7 +194,7 @@ As per {{SEEMANN-QNT}}, but with different codepoints:
 
 ~~~
 ADD_ADDRESS Frame {
-    Type (i) = TBD (requested 0x3d7f90..0x3d7f91),
+    Type (i) = 0x3d7f90..0x3d7f91,
     Sequence Number (i),
     [ IPv4 (32) ],
     [ IPv6 (128) ],
@@ -237,7 +237,7 @@ As per {{SEEMANN-QNT}}, but with different codepoints:
 
 ~~~
 REMOVE_ADDRESS Frame {
-    Type (i) = TBD (requested 0x3d7f94),
+    Type (i) = 0x3d7f94,
     Sequence Number (i),
 }
 ~~~
@@ -260,7 +260,7 @@ PROTOCOL_VIOLATION.
 
 ~~~
 REACH_OUT Frame {
-    Type (i) = TBD (requested 0x3d7f92..0x3d7f93),
+    Type (i) = 0x3d7f92..0x3d7f93,
     round (i),
     [ IPv4 (32) ],
     [ IPv6 (128) ],
@@ -315,15 +315,15 @@ defined in {{negotiation}}.
 
 Value          | Parameter Name                     | Specification
 ---------------|------------------------------------|-----------------
-TBD (requested 0x3d7f91120401) | max_remote_nat_traversal_addresses | {{negotiation}}
+0x3d7f91120401 | max_remote_nat_traversal_addresses | {{negotiation}}
 
 The following entries for the "QUIC Frame Types" registry.
 
 Value             | Frame Type Name | Specification
 ------------------|-----------------|-------------------------
-TBD (requested 0x3d7f90-0x3d7f91) | ADD_ADDRESS     | {{frame-add-address}}
-TBD (requested 0x3d7f94)          | REMOVE_ADDRESS  | {{frame-remove-address}}
-TBD (requested 0x3d7f92-0x3d7f93) | REACH_OUT       | {{frame-reach-out}}
+0x3d7f90-0x3d7f91 | ADD_ADDRESS     | {{frame-add-address}}
+0x3d7f94          | REMOVE_ADDRESS  | {{frame-remove-address}}
+0x3d7f92-0x3d7f93 | REACH_OUT       | {{frame-reach-out}}
 
 
 --- back
